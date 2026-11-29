@@ -53,10 +53,10 @@ and scales the peak to 0.9, so the files do not need any other preparation.
 python experiments/exp01_stft.py             # COLA, round trip (fig01, snd01)
 python experiments/exp02_v1.py               # v1 on piano and drums (snd02-05)
 python experiments/exp03_v2_ir.py            # v2 church room: v1-vs-v2 click response and spectrogram (fig02, fig03)
-python experiments/exp04_spectrograms.py     # piano in four versions: dry, v2 studio, v1 church, v2 church (fig04)
+python experiments/exp04_spectrograms.py     # piano in four versions: dry, v2 studio, v1 church, v2 church (fig07)
 python experiments/exp05_v2_sounds.py        # 12 v2 sounds (snd06-17); mix and rt_scale choices at the top of the file
-python experiments/exp06_calibrate.py        # RT60 ruler on a known 2.0 s decay (fig05)
-python experiments/exp07_rt60.py             # RT60 per room and band vs target (figures/fig07_rt60.csv, fig06)
+python experiments/exp06_calibrate.py        # RT60 ruler on a known 2.0 s decay (fig04)
+python experiments/exp07_rt60.py             # RT60 per room and band vs target (figures/fig06_rt60.csv, fig05)
 ```
 
 ## Layout
@@ -73,7 +73,7 @@ final/
   experiments/      exp01-exp07 as above, common.py (paths, figure settings, save helpers)
   audio_in/         input dry audio recordings
   audio_out/        sndNN_*.wav outputs
-  figures/          figNN_*.png outputs, fig07_rt60.csv (RT60 table)
+  figures/          figNN_*.png outputs, fig06_rt60.csv (RT60 table)
 ```
 
 ## Conventions

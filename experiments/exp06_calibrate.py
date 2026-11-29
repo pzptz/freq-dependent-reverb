@@ -1,7 +1,7 @@
 """Check that the RT60 measurement reads a known answer: 2.0 s in every band.
 
 Run:  python experiments/exp06_calibrate.py
-Writes figures/fig05_edc_calib.png.
+Writes figures/fig04_edc_calib.png.
 """
 
 from common import save_fig
@@ -17,7 +17,7 @@ TRUE_RT60 = 2.0
 def main():
     x = calibration_signal(TRUE_RT60, 3.0)  # noise that decays with RT60 = 2.0 s in every band
     check_ruler(x)   # does band_rt60 measure 2.0 s?
-    plot_edc(x)      # fig05
+    plot_edc(x)      # fig04
 
 
 def check_ruler(x):
@@ -37,7 +37,7 @@ def plot_edc(x):
     ax.plot([0, TRUE_RT60], [0, -60], "k--", label=f"RT60 = {TRUE_RT60} s (true)")
     ax.set(xlabel="Time (s)", ylabel="Energy decay (dB)", ylim=(-80, 5), xlim=(0, 3))
     ax.legend()
-    save_fig(fig, "fig05_edc_calib")
+    save_fig(fig, "fig04_edc_calib")
 
 
 if __name__ == "__main__":
