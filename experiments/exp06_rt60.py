@@ -16,7 +16,7 @@ from reverb_v2 import ir_length, synth_ir
 from measure import BANDS, band_filter, band_rt60, edc_db
 
 HEADER = ["band", "church target", "v2 church", "error %", "studio target", "v2 studio",
-          "error %", "v1 church", "error %"]
+          "error %", "v1 church", "error %", "v1 studio", "error %"]
 
 
 def main():
@@ -32,10 +32,11 @@ def build_room(preset):
 
 
 def measure_rooms():
-    """{room: {band: RT60 in s}} for v2 church, v2 studio and v1 church."""
+    """{room: {band: RT60 in s}} for v2 church, v2 studio, v1 church and v1 studio."""
     return {"v2 church": band_rt60(build_room("church")),
             "v2 studio": band_rt60(build_room("studio")),
-            "v1 church": band_rt60(measure_ir("church"))}
+            "v1 church": band_rt60(measure_ir("church")),
+            "v1 studio": band_rt60(measure_ir("studio"))}
 
 
 def error_pct(measured, target):
@@ -45,16 +46,18 @@ def error_pct(measured, target):
 
 def table_rows(rooms):
     """One row per band, in HEADER order: (target, measured, error) for each room.
-    v1 is a church too, so it is compared with the church target."""
+    Each v1 room is compared with the target of the same room."""
     rows = []
     for i, band in enumerate(BANDS):
         c_target = PRESETS["church"][i]
         s_target = PRESETS["studio"][i]
-        c, s, v1 = rooms["v2 church"][band], rooms["v2 studio"][band], rooms["v1 church"][band]
+        c, s = rooms["v2 church"][band], rooms["v2 studio"][band]
+        v1c, v1s = rooms["v1 church"][band], rooms["v1 studio"][band]
         rows.append([band,
                      c_target, c, error_pct(c, c_target),
                      s_target, s, error_pct(s, s_target),
-                     v1, error_pct(v1, c_target)])
+                     v1c, error_pct(v1c, c_target),
+                     v1s, error_pct(v1s, s_target)])
     return rows
 
 
