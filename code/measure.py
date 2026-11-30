@@ -62,7 +62,9 @@ def band_filter(h, lo, hi, fs):
         sos = butter(4, lo, btype="highpass", fs=fs, output="sos")
     else:
         sos = butter(4, [lo, hi], btype="bandpass", fs=fs, output="sos")
-    return sosfiltfilt(sos, h)  # forward + backward: no time delay
+    return sosfiltfilt(
+        sos, h, padtype="even"
+    )  # forward + backward: no time delay; even padding because responses start at their peak
 
 
 def band_rt60(h, fs=FS):
