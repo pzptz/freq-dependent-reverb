@@ -1,6 +1,6 @@
 """Spectrograms of the piano: dry, v2 studio, v1 church and v2 church, on one color scale.
 
-Run:  python experiments/exp04_spectrograms.py
+Run:  python experiments/exp07_spectrograms.py
 Writes figures/fig07_spectrograms.png.
 """
 

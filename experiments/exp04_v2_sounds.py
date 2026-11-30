@@ -1,6 +1,6 @@
 """Make all the v2 sound examples.
 
-Run:  python experiments/exp05_v2_sounds.py
+Run:  python experiments/exp04_v2_sounds.py
 Writes audio_out/snd06-snd11 (3 instruments x 2 rooms),
 snd12-14 (the 3 mix values) and snd15-17 (the 3 reverb-time values).
 """

@@ -1,6 +1,6 @@
 """Measure the RT60 of each room in each band and compare it with the target.
 
-Run:  python experiments/exp07_rt60.py
+Run:  python experiments/exp06_rt60.py
 Writes figures/fig06_rt60.csv and figures/fig05_edc_v2_church.png.
 """
 

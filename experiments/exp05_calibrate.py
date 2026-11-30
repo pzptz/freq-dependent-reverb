@@ -1,6 +1,6 @@
 """Check that the RT60 measurement reads a known answer: 2.0 s in every band.
 
-Run:  python experiments/exp06_calibrate.py
+Run:  python experiments/exp05_calibrate.py
 Writes figures/fig04_edc_calib.png.
 """
 
