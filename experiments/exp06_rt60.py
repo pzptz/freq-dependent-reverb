@@ -1,7 +1,7 @@
 """Measure the RT60 of each room in each band and compare it with the target.
 
 Run:  python experiments/exp06_rt60.py
-Writes figures/fig06_rt60.csv and figures/fig05_edc_v2_church.png.
+Writes figures/table2_rt60.csv and figures/fig05_edc_v2_church.png.
 """
 
 from common import ROOT, save_fig
@@ -23,7 +23,7 @@ def main():
     rows = table_rows(measure_rooms())
     print_table(rows)
     plot_church_edc()   # fig05
-    save_csv(rows)      # fig06
+    save_csv(rows)      # table2
 
 
 def build_room(preset):
@@ -84,12 +84,12 @@ def plot_church_edc():
 
 
 def save_csv(rows):
-    with open(ROOT / "figures" / "fig06_rt60.csv", "w", newline="") as f:
+    with open(ROOT / "figures" / "table2_rt60.csv", "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(HEADER)
         for band, *values in rows:
             writer.writerow([band] + [round(float(v), 2) for v in values])
-    print("saved figures/fig06_rt60.csv")
+    print("saved figures/table2_rt60.csv")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 """Spectrograms of the piano: dry, v2 studio, v1 church and v2 church, on one color scale.
 
 Run:  python experiments/exp07_spectrograms.py
-Writes figures/fig07_spectrograms.png.
+Writes figures/fig06_spectrograms.png.
 """
 
 from common import input_path, save_fig
@@ -20,7 +20,7 @@ CLIP_S = 6.0  # first 6 s of the piano: long enough to see the tails
 def main():
     x = load_audio(input_path("piano"))[: int(CLIP_S * FS)]
     versions = make_versions(x)
-    plot_grid(versions)  # fig07
+    plot_grid(versions)  # fig06
 
 
 def spectrogram_db(x):
@@ -66,7 +66,7 @@ def plot_grid(versions):
         ax.set_ylabel("Frequency (Hz)")
     fig.colorbar(mesh, ax=axes, label="Level (dB, 0 = loudest cell of all four)")
     print(f"all four padded to {n / FS:.2f} s")
-    save_fig(fig, "fig07_spectrograms")
+    save_fig(fig, "fig06_spectrograms")
 
 
 if __name__ == "__main__":

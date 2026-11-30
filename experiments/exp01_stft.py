@@ -1,15 +1,14 @@
-"""Check the STFT foundation in two steps.
+"""Check the STFT foundation in two steps (prints numbers, no figure).
 
-1. COLA: windows at hop 1024 sum to 1; at hop 1536 they do not (fig01).
+1. COLA: Hann windows at hop 1024 sum to exactly 1; at hop 1536 they ripple.
 2. Round trip: istft(stft(voice)) matches the input to < 1e-10.
-Writes figures/fig01_cola.png and audio_out/snd01_roundtrip.wav.
+Writes audio_out/snd01_roundtrip.wav.
 """
 
-from common import input_path, save_fig, save_sound
-import matplotlib.pyplot as plt
+from common import input_path, save_sound
 import numpy as np
 
-from audio_io import FS, load_audio
+from audio_io import load_audio
 from stft import hann, stft, istft
 
 N, HOP, BAD_HOP = 2048, 1024, 1536
@@ -17,7 +16,7 @@ N, HOP, BAD_HOP = 2048, 1024, 1536
 
 def main():
     x = load_audio(input_path("voice"))
-    check_cola()             # 1. fig01
+    check_cola()             # 1. printed window sums
     check_round_trip(x)      # 2. snd01
 
 
@@ -32,15 +31,10 @@ def window_sum(hop, n_windows=12):
 
 def check_cola():
     """Do overlapping Hann windows add up to a flat 1? Yes at hop 1024, no at 1536."""
-    fig, axes = plt.subplots(2, 1, figsize=(10, 6))
-    for ax, hop in zip(axes, [HOP, BAD_HOP]):
-        total = window_sum(hop)
-        middle = total[N : -N]  # ignore the ramps at the two ends
+    for hop in [HOP, BAD_HOP]:
+        middle = window_sum(hop)[N : -N]  # ignore the ramps at the two ends
         print(f"hop {hop}: window sum between {middle.min():.4f} and {middle.max():.4f}")
-        ax.plot(np.arange(len(total)) / FS, total)
-        ax.axhline(1, color="black", linestyle="--", linewidth=0.8)
-        ax.set(title=f"Sum of Hann windows, hop = {hop}", xlabel="Time (s)", ylim=(0, 1.15))
-    save_fig(fig, "fig01_cola")
+    assert np.allclose(window_sum(HOP)[N : -N], 1)
 
 
 def check_round_trip(x):
