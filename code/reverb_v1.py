@@ -13,8 +13,8 @@ from audio_io import FS, mix_signals, normalize_peak
 from stft import stft, istft, bin_freqs
 from presets import rt60
 
-HOP = 1024  # must match the default hop in stft.py
-HOP_S = HOP / FS  # one frame step = 0.02322 s
+HOP = 1024
+HOP_S = HOP / FS
 
 
 def decay_per_frame(rt60):
@@ -30,15 +30,16 @@ def pad_tail(x, rt):
 
 def add_memory(S, g):
     """The v1 idea: each bin keeps a memory that fades by g[k] every frame."""
-    state = np.zeros(S.shape[0], dtype=complex)  # memory starts at zero
+    state = np.zeros(S.shape[0], dtype=complex)
     V = np.zeros_like(S)
     for m in range(S.shape[1]):
-        state = S[:, m] + g * state  # this frame + faded memory
+        state = S[:, m] + g * state
         V[:, m] = state
     return V
 
 
 def reverb_v1(x, preset, mix=0.35, rt_scale=1.0):
+    """Wrapper function of the complete v2 process"""
     rt = rt60(preset, bin_freqs(), rt_scale)  # one RT60 per bin, shape (1025,)
     dry = pad_tail(x, rt)
     S = stft(dry)  # shape (1025, n_frames)
@@ -49,7 +50,7 @@ def reverb_v1(x, preset, mix=0.35, rt_scale=1.0):
 
 
 def measure_ir(preset, rt_scale=1.0):
-    """v1's response to one click at t = 0: the 'fingerprint' of the reverb."""
-    impulse = np.zeros(FS)  # 1 s of silence...
-    impulse[0] = 1.0        # ...with one click at the start
+    """v1's response to one click at t = 0"""
+    impulse = np.zeros(FS)
+    impulse[0] = 1.0
     return reverb_v1(impulse, preset, mix=1.0, rt_scale=rt_scale)

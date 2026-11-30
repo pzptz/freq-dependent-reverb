@@ -34,13 +34,13 @@ def decay_matrix(t, rt):
 
 def synth_ir(preset, length_s, rt_scale=1.0, seed=0):
     """Decaying noise whose decay time depends on frequency. Scaled to energy 1."""
-    noise = make_noise(length_s, seed)  # Step 1: white noise
-    S = stft(noise)  # Step 2: noise -> grid (bins x frames)
-    t = frame_times(S.shape[1])  # Step 3: time of each column (s)
-    rt = rt60(preset, bin_freqs(), rt_scale)  #         RT60 of each row (s)
-    A = decay_matrix(t, rt)  # Step 4: fade factor for every cell
-    h = istft(S * A, length=len(noise))  # Step 5: fade the grid, back to sound
-    return h / np.sqrt(np.sum(h**2))  # Step 6: scale to total energy 1
+    noise = make_noise(length_s, seed)
+    S = stft(noise)
+    t = frame_times(S.shape[1])
+    rt = rt60(preset, bin_freqs(), rt_scale)
+    A = decay_matrix(t, rt)
+    h = istft(S * A, length=len(noise))
+    return h / np.sqrt(np.sum(h**2))
 
 
 def ir_length(preset, rt_scale=1.0):
@@ -50,7 +50,8 @@ def ir_length(preset, rt_scale=1.0):
 
 
 def reverb_v2(x, preset, mix=0.35, rt_scale=1.0):
-    ir = synth_ir(preset, ir_length(preset, rt_scale), rt_scale)  # the room
-    wet = fftconvolve(x, ir)  # dry sound in the room
-    dry = np.concatenate([x, np.zeros(len(wet) - len(x))])  # same length as wet
-    return normalize_peak(mix_signals(dry, wet, mix))  # blend, then set the peak
+    """Wrapper function of the complete v2 process"""
+    ir = synth_ir(preset, ir_length(preset, rt_scale), rt_scale)
+    wet = fftconvolve(x, ir)
+    dry = np.concatenate([x, np.zeros(len(wet) - len(x))])
+    return normalize_peak(mix_signals(dry, wet, mix))
