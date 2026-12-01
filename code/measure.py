@@ -23,39 +23,33 @@ BANDS = {
 
 
 def to_db(energy):
-    """Energy -> dB. Energy, not amplitude: 10 * log10. Never take log of 0."""
     return 10 * np.log10(np.maximum(energy, 1e-12))
 
 
 def fit_slope(t, db):
-    """Slope of the best straight line through the points (t, db)."""
     slope, _ = np.polyfit(t, db, 1)
     return slope
 
 
 def calibration_signal(rt60, length_s, seed=1):
-    """Noise whose amplitude falls 60 dB in rt60 seconds, at every frequency."""
     t = np.arange(int(length_s * FS)) / FS
     noise = make_noise(length_s, seed)
     return noise * 10 ** (-3 * t / rt60)
 
 
 def edc_db(h):
-    """Schroeder's energy decay curve: energy from each sample to the END, in dB."""
     energy = h**2
     edc = np.flip(np.cumsum(np.flip(energy)))
     return to_db(edc / edc[0])
 
 
 def rt60_from_edc(edc, fs, lo=-5, hi=-35):
-    """RT60 from the straight part of the EDC, between lo and hi dB (T30: -5 to -35)."""
     samples = np.where((edc <= lo) & (edc >= hi))[0]
     slope = fit_slope(samples / fs, edc[samples])
     return -60 / slope
 
 
 def band_filter(h, lo, hi, fs):
-    """Keep only lo..hi Hz of h. 4th-order Butterworth, run forward and backward."""
     if lo is None:
         sos = butter(4, hi, btype="lowpass", fs=fs, output="sos")
     elif hi is None:
@@ -68,7 +62,6 @@ def band_filter(h, lo, hi, fs):
 
 
 def band_rt60(h, fs=FS):
-    """RT60 in each of the four bands, measured independently of the STFT."""
     return {
         name: rt60_from_edc(edc_db(band_filter(h, lo, hi, fs)), fs)
         for name, (lo, hi) in BANDS.items()

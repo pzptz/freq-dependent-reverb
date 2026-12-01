@@ -11,12 +11,10 @@ FS = 44100
 
 
 def mix_signals(dry, wet, mix):
-    """Blend: mix = 0 -> all dry, mix = 1 -> all wet."""
     return (1 - mix) * dry + mix * wet
 
 
 def normalize_peak(y, peak=0.9):
-    """Scale y so that its largest absolute value equals peak."""
     largest = np.max(np.abs(y))
     if largest == 0:
         return y
