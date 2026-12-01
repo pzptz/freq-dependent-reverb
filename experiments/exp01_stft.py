@@ -1,7 +1,6 @@
-"""Check the STFT foundation in two steps (prints numbers, no figure).
+"""Check the STFT foundation in two steps.
 
-1. COLA: Hann windows at hop 1024 sum to exactly 1; at hop 1536 they ripple.
-2. Round trip: istft(stft(voice)) matches the input to < 1e-10.
+Run:  python experiments/exp01_stft.py
 Writes audio_out/snd01_roundtrip.wav.
 """
 
@@ -16,8 +15,8 @@ N, HOP, BAD_HOP = 2048, 1024, 1536
 
 def main():
     x = load_audio(input_path("voice"))
-    check_cola()             # 1. printed window sums
-    check_round_trip(x)      # 2. snd01
+    check_cola()  # 1. printed window sums
+    check_round_trip(x)  # 2. snd01
 
 
 def window_sum(hop, n_windows=12):
@@ -32,9 +31,11 @@ def window_sum(hop, n_windows=12):
 def check_cola():
     """Do overlapping Hann windows add up to a flat 1? Yes at hop 1024, no at 1536."""
     for hop in [HOP, BAD_HOP]:
-        middle = window_sum(hop)[N : -N]  # ignore the ramps at the two ends
-        print(f"hop {hop}: window sum between {middle.min():.4f} and {middle.max():.4f}")
-    assert np.allclose(window_sum(HOP)[N : -N], 1)
+        middle = window_sum(hop)[N:-N]  # ignore the ramps at the two ends
+        print(
+            f"hop {hop}: window sum between {middle.min():.4f} and {middle.max():.4f}"
+        )
+    assert np.allclose(window_sum(HOP)[N:-N], 1)
 
 
 def check_round_trip(x):
