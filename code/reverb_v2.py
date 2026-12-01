@@ -27,7 +27,9 @@ def make_noise(length_s, seed=0):
 
 
 def decay_matrix(t, rt):
-    return 10 ** (-3 * t.reshape(1, -1) / rt.reshape(-1, 1))
+    t = t[None, :]
+    rt = rt[:, None]
+    return 10 ** (-3 * t / rt)
 
 
 def synth_ir(preset, length_s, rt_scale=1.0, seed=0):
